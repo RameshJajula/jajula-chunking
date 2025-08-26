@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jajula-chunking"
-version = "0.1.1"
+version = "0.1.4"
 description = "A comprehensive text chunking library for RAG applications with multiple strategies"
 authors = [{name = "Jajula", email = "contact@jajula.com"}]
 license = {text = "MIT"}

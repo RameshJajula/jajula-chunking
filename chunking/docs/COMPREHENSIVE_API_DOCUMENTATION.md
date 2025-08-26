@@ -567,3 +567,5 @@ chunks = chunker.chunk("Text that will be automatically analyzed...")
 ---
 
 This comprehensive documentation provides detailed explanations of every aspect of the Jajula Chunking package. Each function, parameter, and algorithm is explained with its purpose, impact, and use cases to help users make informed decisions about their text chunking needs.
+
+

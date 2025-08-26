@@ -26,6 +26,22 @@ class FixedSizeChunker(BaseChunker):
         """Chunk text into fixed-size segments."""
         self._validate_input(text)
         
+        # If text is shorter than chunk_size, return single chunk
+        if len(text) <= self.chunk_size:
+            chunk = Chunk(
+                content=text.strip(),
+                chunk_id=self._get_next_id(),
+                start_index=0,
+                end_index=len(text),
+                metadata={
+                    'chunk_type': 'fixed_size',
+                    'chunk_size': len(text),
+                    'overlap': 0,  # No overlap for single chunk
+                    'is_single_chunk': True
+                }
+            )
+            return [chunk]
+        
         chunks = []
         start = 0
         
@@ -49,13 +65,22 @@ class FixedSizeChunker(BaseChunker):
                     metadata={
                         'chunk_type': 'fixed_size',
                         'chunk_size': len(chunk_content),
-                        'overlap': self.overlap
+                        'overlap': self.overlap,
+                        'is_single_chunk': False
                     }
                 )
                 chunks.append(chunk)
             
             # Move start position (accounting for overlap)
-            start = end - self.overlap
+            # Only apply overlap if we're not at the end
+            if end >= len(text):
+                break  # We've reached the end
+            
+            new_start = end - self.overlap
+            if new_start <= start:
+                start = start + 1  # Force forward movement
+            else:
+                start = new_start
             
         return chunks
 

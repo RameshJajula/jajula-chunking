@@ -35,4 +35,6 @@ jajula_chunking/utils/text_processing.py
 jajula_chunking/utils/validators.py
 tests/test_chunkers.py
 tests/test_comprehensive.py
+tests/test_comprehensive_logical.py
+tests/test_edge_cases.py
 tests/test_utils.py
